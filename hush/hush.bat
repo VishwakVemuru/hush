@@ -7,5 +7,6 @@ if errorlevel 1 (
   %PY% -m pip install --upgrade -r requirements.txt
   if errorlevel 1 ( echo. & echo Install failed. Make sure Python 3.10+ is installed from python.org. & pause & exit /b 1 )
 )
-for /f "delims=" %%i in ('%PY% -c "import sys,os;print(os.path.join(os.path.dirname(sys.executable),'pythonw.exe'))"') do set PYW=%%i
+REM hush.exe: Python's window runner with hush's own name and icon, so Task Manager and docks show hush., not Python
+for /f "delims=" %%i in ('%PY% core\launcher.py') do set PYW=%%i
 start "" "%PYW%" "%~dp0app.py"

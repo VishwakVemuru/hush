@@ -105,13 +105,18 @@ FROZEN = getattr(sys, "frozen", False)  # running as the installed hush.exe (PyI
 
 
 def pythonw():
+    """What runs app.py from source: hush.exe (see launcher.py) when it's been built, otherwise pythonw.exe."""
+    from . import launcher
+    own = launcher.existing()
+    if own:
+        return own
     exe = sys.executable
     cand = os.path.join(os.path.dirname(exe), "pythonw.exe")
     return cand if os.path.exists(cand) else exe
 
 
 def launch_cmd(script):
-    """(program, arguments, working dir) that starts hush: hush.exe when installed, pythonw app.py from source."""
+    """(program, arguments, working dir) that starts hush: hush.exe when installed, hush.exe/pythonw app.py from source."""
     if FROZEN:
         return sys.executable, "", os.path.dirname(sys.executable)
     return pythonw(), f'"{script}"', os.path.dirname(script)
@@ -338,15 +343,6 @@ def allow_own_camera(pywebview_window, timeout=20):
     if not IS_WIN:
         return
     import time
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        form = getattr(pywebview_window, "native", None)
-        wv = getattr(getattr(form, "browser", None), "webview", None) if form else None
-        if wv is not None and getattr(wv, "CoreWebView2", None) is not None:
-            break
-        time.sleep(0.5)
-    else:
-        return
     try:
         from System import Action  # pythonnet
         from Microsoft.Web.WebView2.Core import CoreWebView2PermissionKind, CoreWebView2PermissionState
@@ -359,11 +355,27 @@ def allow_own_camera(pywebview_window, timeout=20):
             except Exception:
                 pass
 
+        done = []
+
         def attach():
-            wv.CoreWebView2.PermissionRequested += on_permission
+            core = form.browser.webview.CoreWebView2
+            if core is not None:
+                core.PermissionRequested += on_permission
+                done.append(True)
 
         _PERM_HANDLERS.append(on_permission)
-        form.Invoke(Action(attach))
+        # CoreWebView2 may only be touched on the window's own thread. Reading it from here holds Python's lock while
+        # waiting for that thread, which may itself be waiting for the lock: hush then freezes at start-up.
+        deadline = time.time() + timeout
+        while not done and time.time() < deadline:
+            form = getattr(pywebview_window, "native", None)
+            if form is not None and getattr(form, "browser", None) is not None:
+                try:
+                    form.Invoke(Action(attach))
+                except Exception:
+                    pass  # window handle not created yet
+            if not done:
+                time.sleep(0.5)
     except Exception:
         pass
 

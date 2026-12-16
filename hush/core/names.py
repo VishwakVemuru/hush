@@ -29,7 +29,7 @@ PRETTY = {
     "cs2.exe": "Counter-Strike 2", "blender.exe": "Blender", "photoshop.exe": "Photoshop", "figma.exe": "Figma",
     "claude.exe": "Claude", "chatgpt.exe": "ChatGPT", "vlc.exe": "VLC", "zoom.exe": "Zoom", "ms-teams.exe": "Teams",
     "xboxpcapp.exe": "Xbox", "battle.net.exe": "Battle.net", "eadesktop.exe": "EA app", "upc.exe": "Ubisoft Connect",
-    "galaxyclient.exe": "GOG Galaxy", "python.exe": "Python", "pythonw.exe": "hush.", "taskmgr.exe": "Task Manager",
+    "galaxyclient.exe": "GOG Galaxy", "python.exe": "Python", "pythonw.exe": "Python", "hush.exe": "hush.", "taskmgr.exe": "Task Manager",
     "systemsettings.exe": "Settings", "applicationframehost.exe": "Windows app", "kicad.exe": "KiCad",
     "fusion360.exe": "Fusion 360", "xflr5.exe": "XFLR5", "matlab.exe": "MATLAB",
     # macOS process names
@@ -91,7 +91,7 @@ DEFAULT_SITES = [
 
 # processes we will never kill, even if someone adds them
 PROTECTED = {"explorer.exe", "svchost.exe", "csrss.exe", "winlogon.exe", "lsass.exe", "dwm.exe", "services.exe",
-             "smss.exe", "wininit.exe", "system", "python.exe", "pythonw.exe", "taskmgr.exe", "msedgewebview2.exe",
+             "smss.exe", "wininit.exe", "system", "python.exe", "pythonw.exe", "hush.exe", "taskmgr.exe", "msedgewebview2.exe",
              # macOS
              "finder", "dock", "loginwindow", "windowserver", "systemuiserver", "python", "python3", "hush",
              "activity monitor", "system settings", "kernel_task", "launchd"}

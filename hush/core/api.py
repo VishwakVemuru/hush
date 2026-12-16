@@ -289,7 +289,7 @@ class Api:
                 n, e = p.info["name"], (p.info["exe"] or "")
                 if not n or not e or e.lower().startswith(windir):
                     continue
-                if n.lower() in ("python.exe", "pythonw.exe", "msedgewebview2.exe"):
+                if n.lower() in ("python.exe", "pythonw.exe", "hush.exe", "msedgewebview2.exe"):
                     continue
                 seen[n.lower()] = {"exe": n, "name": pretty(n)}
             except (psutil.Error, OSError):

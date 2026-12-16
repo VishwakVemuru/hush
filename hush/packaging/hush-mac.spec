@@ -30,7 +30,7 @@ app = BUNDLE(
     info_plist={
         "CFBundleName": "hush.",
         "CFBundleDisplayName": "hush.",
-        "CFBundleShortVersionString": os.environ.get("HUSH_VERSION", "1.4.0"),
+        "CFBundleShortVersionString": os.environ.get("HUSH_VERSION", "1.4.2"),
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "12.0",
         "NSCameraUsageDescription": "hush. uses the camera during focus sessions to check you're at your desk and not on your phone. Nothing is recorded or sent anywhere.",

@@ -1,7 +1,24 @@
 # PyInstaller spec for hush.exe (one-folder build). Run via packaging/build.ps1.
 import os
+import re
+
+from PyInstaller.utils.win32.versioninfo import (FixedFileInfo, StringFileInfo, StringStruct, StringTable,
+                                                 VarFileInfo, VarStruct, VSVersionInfo)
 
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
+
+# name and version shown by Task Manager and the file's Properties
+with open(os.path.join(ROOT, "core", "version.py"), encoding="utf-8") as f:
+    VER = re.search(r'VERSION = "([^"]+)"', f.read()).group(1)
+nums = tuple(([int(x) for x in VER.split(".")] + [0, 0, 0, 0])[:4])
+version_info = VSVersionInfo(
+    ffi=FixedFileInfo(filevers=nums, prodvers=nums),
+    kids=[StringFileInfo([StringTable("040904B0", [
+        StringStruct("CompanyName", "hush."), StringStruct("FileDescription", "hush."),
+        StringStruct("FileVersion", VER), StringStruct("InternalName", "hush"),
+        StringStruct("OriginalFilename", "hush.exe"), StringStruct("ProductName", "hush."),
+        StringStruct("ProductVersion", VER)])]),
+        VarFileInfo([VarStruct("Translation", [0x409, 1200])])])
 
 datas = [
     (os.path.join(ROOT, "ui"), "ui"),
@@ -27,6 +44,6 @@ exe = EXE(
     name="hush",
     icon=os.path.join(ROOT, "assets", "icon.ico"),
     console=False,
-    version=None,
+    version=version_info,
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="hush")

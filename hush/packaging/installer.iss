@@ -1,7 +1,7 @@
 ; Inno Setup script for hush-setup.exe. Built by packaging/build.ps1 (needs Inno Setup 6).
 #define AppVersion GetEnv("HUSH_VERSION")
 #if AppVersion == ""
-  #define AppVersion "1.4.0"
+  #define AppVersion "1.4.2"
 #endif
 
 [Setup]
